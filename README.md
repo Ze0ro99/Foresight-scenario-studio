@@ -1,16 +1,24 @@
 # Foresight Scenario Studio
 
-A no-code workspace to structure ideas and compare past, present and possible future scenarios. Probabilities remain unset until a documented, calibrated method and auditable evidence are available.
+A local-first, evidence-led workspace for structuring competing hypotheses and comparing user-authored scenarios.
 
-## Scope
-- Idea and scenario canvas
-- Past/current/future evidence timelines
-- Source-linked assumptions and counter-evidence
-- Scenario comparison with uncertainty and confidence fields
-- Human-reviewed agent and smart-contract drafts
+## Available in the current draft workspace
+- Create and edit multiple scenario hypotheses.
+- Record bounded assumptions for each scenario.
+- Add source references with support, challenge or context labels.
+- Tag references as past, current or future/planned and optionally record an observation date.
+- Compare user-tagged evidence counts across scenarios.
+- Export all drafts as a JSON file from the browser.
 
-## Network isolation
-The portal has separate `PI_MAINNET_API_BASE_URL` and `PI_TESTNET_API_BASE_URL` settings. Selecting one network never falls back to the other. No cross-network copying of user, payment, entitlement, wallet or ledger rows is permitted.
+## Evidence and forecast boundaries
+- Source references are supplied by the user and are not independently verified.
+- Sensitive query values such as access tokens and signatures are redacted before a reference is saved or exported.
+- The workspace performs no URL fetch, DNS lookup, source verification, probability calculation or calibrated forecast.
+- Evidence tag counts are organizational aids only; they are not quality scores or truth assessments.
+- Drafts remain in the current browser session until exported. No account or database storage is used here.
+
+## Network and payment isolation
+This workspace is network-neutral and does not call Pi Horizon. Separate Mainnet and Testnet Pi data are not read or copied. No wallet signing, Pi payment, subscription, entitlement, PFO/PFOs issuance, transfer or redemption occurs.
 
 ## Local development
 ```bash
@@ -20,7 +28,4 @@ npm run lint
 npm run build
 ```
 
-Copy `.env.example` to `.env.local` and provide only approved server-side values. No private key or Pi Wallet seed belongs in this repository.
-
-## Safety status
-This is the isolated portal foundation. Features requiring user authorization, security review, Pi policy approval or a live provider contract remain disabled until their acceptance tests pass.
+No private keys or wallet seeds belong in this repository.
