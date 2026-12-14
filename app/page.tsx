@@ -1,5 +1,3 @@
-import ResearchWorkspace from '@/components/ResearchWorkspace';
-
-export default function HomePage() {
-  return <ResearchWorkspace />;
-}
+import { PORTAL } from "@/lib/portal-contract.mjs";
+const features=["Idea and scenario canvas","Past/current/future evidence timelines","Source-linked assumptions and counter-evidence","Scenario comparison with uncertainty and confidence fields","Human-reviewed agent and smart-contract drafts"];
+export default function Home(){return <main className="page"><div className="top">FORESIGHT PATHS · PORTAL / {PORTAL.id.toUpperCase()}</div><section className="card"><p>INDEPENDENT PRODUCT WORKSPACE</p><h1>Foresight Scenario Studio</h1><p>Evidence-led ideas, historical context and scenario design</p><div className="grid">{features.map(item=><div className="item" key={item}>{item}</div>)}</div><p style={{marginTop:28}}>Live capabilities are enabled only after the relevant data contracts, authentication, network isolation and acceptance tests are verified. This starter is not a live payment or forecasting service.</p></section></main>}
