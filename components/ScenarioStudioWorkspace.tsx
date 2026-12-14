@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import {
   cleanScenarioText,
   normalizeEvidenceReference,
@@ -50,10 +50,6 @@ export default function ScenarioStudioWorkspace() {
   const [error, setError] = useState("");
 
   const selected = scenarios.find(item => item.id === selectedId) ?? scenarios[0];
-  const selectedSummary = useMemo(
-    () => summarizeScenarioEvidence(selected.evidence),
-    [selected.evidence]
-  );
 
   function updateSelected(patch: Partial<Scenario>) {
     setScenarios(current => current.map(item =>
@@ -122,7 +118,7 @@ export default function ScenarioStudioWorkspace() {
     const next: Evidence = {
       id: crypto.randomUUID(),
       label,
-      referenceUrl: reference.url,
+      referenceUrl: reference.url ?? null,
       stance,
       timeframe,
       observedDate: evidenceDate || null,
